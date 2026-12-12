@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNBLOCKEDGAMESYAY // NEON ARCADE & CYBER PORTFOLIO</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron (Display), Rajdhani (Body), Share Tech Mono (Code/Terminal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Cyber Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Orbitron', 'sans-serif'],
+                        body: ['Rajdhani', 'sans-serif'],
+                        mono: ['Share Tech Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#06050e',
+                            card: '#0d0b1e',
+                            border: '#1f1b3d',
+                            cyan: '#00f3ff',
+                            magenta: '#ff0055',
+                            yellow: '#fcee0a',
+                            purple: '#9d00ff'
+                        }
+                    },
+                    boxShadow: {
+                        'neon-cyan': '0 0 12px rgba(0, 243, 255, 0.5), inset 0 0 8px rgba(0, 243, 255, 0.2)',
+                        'neon-magenta': '0 0 12px rgba(255, 0, 85, 0.5), inset 0 0 8px rgba(255, 0, 85, 0.2)',
+                        'neon-yellow': '0 0 12px rgba(252, 238, 10, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Cyberpunk CSS: Scanlines, Glitch Text, Chamfered Corners & Scrollbar */
+        :root {
+            --cyan: #00f3ff;
+            --magenta: #ff0055;
+            --yellow: #fcee0a;
+            --bg-dark: #06050e;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(157, 0, 255, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(0, 243, 255, 0.1) 0%, transparent 45%),
+                linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* CRT Scanline Overlay */
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9998;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%,
+                rgba(0, 0, 0, 0.28) 50%
+            );
+            background-size: 100% 4px;
+        }
+
+        /* Cyber Chamfered Clip Path */
+        .cyber-cut {
+            clip-path: polygon(
+                0 12px, 12px 0,
+                calc(100% - 12px) 0, 100% 12px,
+                100% calc(100% - 12px), calc(100% - 12px) 100%,
+                12px 100%, 0 calc(100% - 12px)
+            );
+        }
+
+        .cyber-btn-cut {
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        /* Glitch Text Effect */
+        .glitch-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch {
+            position: relative;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.6);
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+
+        .glitch::before {
+            left: 3px;
+            text-shadow: -2px 0 var(--magenta);
+            clip-path: inset(20% 0 40% 0);
+            animation: glitch-anim-1 3s infinite linear alternate-reverse;
+        }
+
+        .glitch::after {
+            left: -3px;
+            text-shadow: -2px 0 var(--cyan);
+            clip-path: inset(60% 0 15% 0);
+            animation: glitch-anim-2 2.4s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim-1 {
+            0% { clip-path: inset(15% 0 70% 0); transform: translate(-2px, 1px); }
+            20% { clip-path: inset(55% 0 10% 0); transform: translate(2px, -1px); }
+            40% { clip-path: inset(30% 0 45% 0); transform: translate(-1px, 2px); }
+            60% { clip-path: inset(75% 0 5% 0); transform: translate(1px, -2px); }
+            80% { clip-path: inset(10% 0 60% 0); transform: translate(-2px, 0); }
+            100% { clip-path: inset(45% 0 25% 0); transform: translate(2px, 1px); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% { clip-path: inset(65% 0 12% 0); transform: translate(2px, -1px); }
+            25% { clip-path: inset(12% 0 65% 0); transform: translate(-2px, 1px); }
+            50% { clip-path: inset(40% 0 30% 0); transform: translate(1px, 2px); }
+            75% { clip-path: inset(80% 0 5% 0); transform: translate(-1px, -2px); }
+            100% { clip-path: inset(22% 0 50% 0); transform: translate(2px, 0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #06050e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f1b3d;
+            border: 1px solid #00f3ff;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f3ff;
+        }
+
+        /* Canvas crisp pixels & responsive sizing */
+        #arcade-canvas {
+            image-rendering: pixelated;
+            touch-action: none;
+        }
+    </style>
+</head>
+<body class="selection:bg-cyber-cyan selection:text-cyber-bg relative min-h-screen flex flex-col">
+
+    <!-- Subtle CRT Scanline Overlay -->
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <!-- Custom Non-Blocking Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-cyber-bg/90 backdrop-blur-md border-b border-cyber-cyan/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#top" onclick="playSfx('click')" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 bg-cyber-cyan/10 border border-cyber-cyan flex items-center justify-center rounded cyber-btn-cut group-hover:bg-cyber-cyan group-hover:text-cyber-bg transition-all shadow-neon-cyan">
+                    <i class="fa-solid fa-gamepad text-cyber-cyan group-hover:text-cyber-bg text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-display font-black text-lg sm:text-xl tracking-wider text-white">UNBLOCKED<span class="text-cyber-cyan">GAMESYAY</span></span>
+                    <span class="hidden md:inline-block ml-2 text-[11px] font-mono text-cyber-magenta border border-cyber-magenta/40 px-1.5 py-0.5 rounded">v2.077</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 font-display text-xs tracking-widest uppercase">
+                <a href="#arcade" onclick="playSfx('hover')" class="text-slate-300 hover:text-cyber-cyan transition-colors flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 bg-cyber-cyan rounded-full"></span> Live Arcade
+                </a>
+                <a href="#catalog" onclick="playSfx('hover')" class="text-slate-300 hover:text-cyber-magenta transition-colors flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 bg-cyber-magenta rounded-full"></span> Game Vault
+                </a>
+                <a href="#github-hub" onclick="playSfx('hover')" class="text-slate-300 hover:text-cyber-yellow transition-colors flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 bg-cyber-yellow rounded-full"></span> GitHub Deploy
+                </a>
+            </nav>
+
+            <!-- Audio Synth Toggle & Mobile Menu Button -->
+            <div class="flex items-center gap-3">
+                <button id="audio-toggle-btn" onclick="toggleAudio()" aria-label="Toggle Synthesizer Audio"
+                    class="flex items-center gap-2 px-3 py-1.5 rounded border border-cyber-cyan/50 bg-cyber-card hover:bg-cyber-cyan/15 text-xs font-mono text-cyber-cyan transition-all shadow-neon-cyan">
+                    <i id="audio-icon" class="fa-solid fa-volume-high"></i>
+                    <span id="audio-label" class="hidden sm:inline">SFX: ON</span>
+                </button>
+
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Navigation"
+                    class="md:hidden p-2 rounded border border-cyber-border text-slate-300 hover:text-cyber-cyan hover:border-cyber-cyan">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cyber-card border-b border-cyber-cyan/30 px-4 py-4 space-y-3 font-display text-sm tracking-wider uppercase">
+            <a href="#arcade" onclick="toggleMobileMenu(); playSfx('click')" class="block py-2 text-cyber-cyan border-b border-cyber-border/50">// 01. LIVE MINI-ARCADE</a>
+            <a href="#catalog" onclick="toggleMobileMenu(); playSfx('click')" class="block py-2 text-cyber-magenta border-b border-cyber-border/50">// 02. INDIE GAME VAULT</a>
+            <a href="#github-hub" onclick="toggleMobileMenu(); playSfx('click')" class="block py-2 text-cyber-yellow">// 03. GITHUB PAGES HUB</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="top" class="flex-grow">
+
+        <!-- 1. HERO SECTION -->
+        <section class="relative pt-14 pb-20 sm:pt-24 sm:pb-28 overflow-hidden border-b border-cyber-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+
+                    <!-- Left Hero Copy -->
+                    <div class="w-full lg:w-3/5 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyber-magenta/10 border border-cyber-magenta/40 text-cyber-magenta font-mono text-xs mb-6">
+                            <span class="w-2 h-2 rounded-full bg-cyber-magenta animate-ping"></span>
+                            SYSTEM ONLINE // GITHUB PAGES READY
+                        </div>
+
+                        <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-none mb-6">
+                            <span class="block text-slate-400 text-lg sm:text-xl font-mono tracking-[0.25em] mb-2">WELCOME TO THE GRID</span>
+                            <span class="glitch-wrapper">
+                                <span class="glitch" data-text="UNBLOCKEDGAMESYAY">UNBLOCKEDGAMESYAY</span>
+                            </span>
+                        </h1>
+
+                        <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed font-medium">
+                            High-voltage browser games, neon-drenched arcade experiments, and open-source web builds engineered for the open web. Insert virtual coin and jack into the mainframe.
+                        </p>
+
+                        <!-- Quick-Play & Explore CTAs -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                            <a href="#arcade" onclick="playSfx('powerup')"
+                                class="px-7 py-3.5 bg-cyber-cyan text-cyber-bg font-display font-bold text-sm tracking-widest uppercase cyber-btn-cut hover:bg-white transition-all shadow-neon-cyan flex items-center gap-2.5">
+                                <i class="fa-solid fa-play"></i> Launch Live Arcade
+                            </a>
+                            <a href="#catalog" onclick="playSfx('click')"
+                                class="px-7 py-3.5 bg-cyber-card text-cyber-magenta border border-cyber-magenta font-display font-bold text-sm tracking-widest uppercase cyber-btn-cut hover:bg-cyber-magenta hover:text-white transition-all shadow-neon-magenta flex items-center gap-2.5">
+                                <i class="fa-solid fa-grid-2"></i> Explore Game Vault
+                            </a>
+                        </div>
+
+                        <!-- Quick Telemetry Stats -->
+                        <div class="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 mt-10 pt-8 border-t border-cyber-border/80 font-mono">
+                            <div>
+                                <div class="text-2xl font-bold text-cyber-cyan">05</div>
+                                <div class="text-xs text-slate-400 uppercase">Playable Sims</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-cyber-yellow">60 FPS</div>
+                                <div class="text-xs text-slate-400 uppercase">Canvas Engine</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-cyber-magenta">100%</div>
+                                <div class="text-xs text-slate-400 uppercase">Static / GH-Pages</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Hero Cyber Terminal Card -->
+                    <div class="w-full lg:w-2/5">
+                        <div class="bg-cyber-card border border-cyber-cyan/40 rounded-lg p-5 sm:p-6 cyber-cut shadow-neon-cyan relative">
+                            <div class="flex items-center justify-between border-b border-cyber-border pb-3 mb-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-cyber-magenta"></span>
+                                    <span class="w-3 h-3 rounded-full bg-cyber-yellow"></span>
+                                    <span class="w-3 h-3 rounded-full bg-cyber-cyan"></span>
+                                </div>
+                                <span class="font-mono text-xs text-slate-400">netrunner@cyberdeck:~/games</span>
+                            </div>
+
+                            <div class="font-mono text-xs sm:text-sm space-y-2.5 text-slate-300">
+                                <p><span class="text-cyber-cyan">$</span> ./boot_arcade.sh --mode=neon</p>
+                                <p class="text-slate-400">[OK] Initializing WebAudio Synth Engine...</p>
+                                <p class="text-slate-400">[OK] Loading LocalStorage High Scores...</p>
+                                <p class="text-cyber-yellow">[READY] 5 Mini-Games Loaded in Memory:</p>
+                                <ul class="pl-4 space-y-1 text-cyber-cyan">
+                                    <li>&gt; 01. CYBER_SNAKE.exe</li>
+                                    <li>&gt; 02. NEON_BREAKER.exe</li>
+                                    <li>&gt; 03. NETRUNNER_HACK.exe</li>
+                                    <li>&gt; 04. CHEESBOT_AI.exe</li>
+                                    <li>&gt; 05. SLOW_ROADS.exe</li>
+                                </ul>
+                                <div class="pt-3 mt-3 border-t border-cyber-border flex items-center justify-between">
+                                    <span class="text-xs text-slate-400">TOTAL ARCADE PTS:</span>
+                                    <span id="hero-total-score" class="text-cyber-yellow font-bold text-base">0000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PLAYABLE INTERACTIVE MINI-GAME ARCADE -->
+        <section id="arcade" class="py-16 sm:py-24 border-b border-cyber-border relative">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                    <div>
+                        <span class="font-mono text-xs text-cyber-cyan tracking-widest uppercase">// INTERACTIVE HARDWARE EMULATOR</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1">
+                            LIVE <span class="text-cyber-cyan">MINI-ARCADE</span>
+                        </h2>
+                    </div>
+
+                    <!-- Game Switcher Tabs -->
+                    <div class="flex flex-wrap gap-2" role="tablist">
+                        <button onclick="selectArcadeGame('snake')" id="tab-snake"
+                            class="arcade-tab px-4 py-2.5 rounded font-display text-xs font-bold tracking-wider uppercase border border-cyber-cyan bg-cyber-cyan text-cyber-bg shadow-neon-cyan transition-all">
+                            <i class="fa-solid fa-staff-snake mr-1.5"></i> Cyber Snake
+                        </button>
+                        <button onclick="selectArcadeGame('breaker')" id="tab-breaker"
+                            class="arcade-tab px-4 py-2.5 rounded font-display text-xs font-bold tracking-wider uppercase border border-cyber-border bg-cyber-card text-slate-300 hover:border-cyber-magenta hover:text-cyber-magenta transition-all">
+                            <i class="fa-solid fa-table-cells mr-1.5"></i> Neon Breaker
+                        </button>
+                        <button onclick="selectArcadeGame('hacker')" id="tab-hacker"
+                            class="arcade-tab px-4 py-2.5 rounded font-display text-xs font-bold tracking-wider uppercase border border-cyber-border bg-cyber-card text-slate-300 hover:border-cyber-yellow hover:text-cyber-yellow transition-all">
+                            <i class="fa-solid fa-terminal mr-1.5"></i> Hacker Reflex
+                        </button>
+                        <button onclick="selectArcadeGame('cheesbot')" id="tab-cheesbot"
+                            class="arcade-tab px-4 py-2.5 rounded font-display text-xs font-bold tracking-wider uppercase border border-cyber-border bg-cyber-card text-slate-300 hover:border-cyber-cyan hover:text-cyber-cyan transition-all">
+                            <i class="fa-solid fa-chess-knight mr-1.5"></i> Cheesbot
+                        </button>
+                        <button onclick="selectArcadeGame('slowroads')" id="tab-slowroads"
+                            class="arcade-tab px-4 py-2.5 rounded font-display text-xs font-bold tracking-wider uppercase border border-cyber-border bg-cyber-card text-slate-300 hover:border-cyber-yellow hover:text-cyber-yellow transition-all">
+                            <i class="fa-solid fa-road mr-1.5"></i> Slow Roads
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Arcade Cabinet Container -->
+                <div class="bg-cyber-card border-2 border-cyber-cyan/50 rounded-xl p-4 sm:p-6 cyber-cut shadow-neon-cyan">
+
+                    <!-- Top Telemetry Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-4 border-b border-cyber-border font-mono text-xs sm:text-sm">
+                        <div class="flex items-center gap-3">
+                            <span id="arcade-game-badge" class="px-2.5 py-1 rounded bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/40 font-bold">MODULE 01</span>
+                            <span id="arcade-game-title" class="text-white font-display font-bold tracking-wide">CYBER SNAKE // GRID OVERDRIVE</span>
+                        </div>
+
+                        <div class="flex items-center gap-6">
+                            <div>
+                                <span id="arcade-score-label" class="text-slate-400">SCORE:</span>
+                                <span id="arcade-score" class="text-cyber-yellow font-bold text-base ml-1">0</span>
+                            </div>
+                            <div>
+                                <span id="arcade-highscore-label" class="text-slate-400">HIGH SCORE:</span>
+                                <span id="arcade-highscore" class="text-cyber-magenta font-bold text-base ml-1">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Responsive Canvas & Embedded SlowRoads Viewport -->
+                    <div id="arcade-viewport" class="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[520px] bg-[#04030a] rounded-lg border border-cyber-border overflow-hidden flex items-center justify-center">
+                        <canvas id="arcade-canvas" class="w-full h-full block"></canvas>
+
+                        <!-- Official Slow Roads Live Embed Frame -->
+                        <div id="slowroads-embed-container" class="hidden absolute inset-0 w-full h-full bg-[#04030a] z-10 flex-col">
+                            <iframe id="slowroads-iframe" title="Slow Roads Official Web Game"
+                                class="w-full h-full border-0 flex-grow"
+                                allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope"
+                                allowfullscreen></iframe>
+                        </div>
+
+                        <!-- Start / Game Over Overlay -->
+                        <div id="arcade-overlay" class="absolute inset-0 z-20 bg-cyber-bg/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+                            <div id="overlay-icon" class="w-14 h-14 rounded-full bg-cyber-cyan/10 border border-cyber-cyan flex items-center justify-center mb-4 shadow-neon-cyan text-cyber-cyan text-2xl">
+                                <i class="fa-solid fa-gamepad"></i>
+                            </div>
+                            <h3 id="overlay-title" class="font-display font-black text-2xl sm:text-3xl text-white tracking-wider mb-2">
+                                SYSTEM READY
+                            </h3>
+                            <p id="overlay-desc" class="text-slate-300 text-sm sm:text-base max-w-md mb-6 font-mono">
+                                Collect neon data nodes to grow your cyber-serpent. Avoid hitting the perimeter walls or your own plasma trail!
+                            </p>
+                            <div class="flex flex-wrap items-center justify-center gap-3">
+                                <button id="overlay-start-btn" onclick="startCurrentGame()"
+                                    class="px-8 py-3.5 bg-cyber-cyan text-cyber-bg font-display font-bold text-sm tracking-widest uppercase cyber-btn-cut hover:bg-white transition-all shadow-neon-cyan">
+                                    <i class="fa-solid fa-bolt mr-2"></i> Start Simulation
+                                </button>
+                                <a id="overlay-external-btn" href="https://slowroads.io" target="_blank" rel="noopener noreferrer"
+                                    class="hidden px-6 py-3.5 bg-cyber-card text-cyber-yellow border border-cyber-yellow font-display font-bold text-xs tracking-widest uppercase cyber-btn-cut hover:bg-cyber-yellow hover:text-cyber-bg transition-all shadow-neon-yellow">
+                                    <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i> Open SlowRoads.io
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Controls Bar & Mobile Touch D-Pad -->
+                    <div class="mt-4 pt-4 border-t border-cyber-border flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div id="arcade-controls-hint" class="font-mono text-xs text-slate-400 text-center sm:text-left">
+                            <span class="text-cyber-cyan font-bold">CONTROLS:</span> Arrow Keys / WASD, D-Pad, or Swipe on screen to steer.
+                        </div>
+
+                        <!-- Slow Roads External & Fullscreen Controls -->
+                        <div id="slowroads-controls" class="hidden flex-wrap items-center justify-center gap-2 font-mono text-xs">
+                            <button onclick="reloadSlowRoadsFrame()"
+                                class="px-3 py-1.5 rounded bg-cyber-bg border border-cyber-cyan/50 text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg transition-colors">
+                                <i class="fa-solid fa-rotate-right mr-1"></i> Reload Frame
+                            </button>
+                            <button onclick="fullscreenSlowRoadsFrame()"
+                                class="px-3 py-1.5 rounded bg-cyber-bg border border-cyber-magenta/50 text-cyber-magenta hover:bg-cyber-magenta hover:text-white transition-colors">
+                                <i class="fa-solid fa-expand mr-1"></i> Fullscreen
+                            </button>
+                            <a href="https://slowroads.io" target="_blank" rel="noopener noreferrer"
+                                class="px-3 py-1.5 rounded bg-cyber-yellow/15 border border-cyber-yellow/60 text-cyber-yellow hover:bg-cyber-yellow hover:text-cyber-bg transition-colors">
+                                <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> slowroads.io
+                            </a>
+                        </div>
+
+                        <!-- Cheesbot AI Controls -->
+                        <div id="cheesbot-controls" class="hidden flex-wrap items-center justify-center gap-2 font-mono text-xs">
+                            <div class="flex items-center bg-cyber-bg border border-cyber-border rounded p-1">
+                                <span class="px-2 text-slate-400">AI:</span>
+                                <button onclick="setCheesbotDifficulty(1)" id="cb-diff-1" class="cb-diff-btn px-2.5 py-1 rounded text-slate-300 hover:text-cyber-cyan transition-colors">Recruit</button>
+                                <button onclick="setCheesbotDifficulty(2)" id="cb-diff-2" class="cb-diff-btn px-2.5 py-1 rounded bg-cyber-cyan text-cyber-bg font-bold transition-colors">Netrunner</button>
+                                <button onclick="setCheesbotDifficulty(3)" id="cb-diff-3" class="cb-diff-btn px-2.5 py-1 rounded text-slate-300 hover:text-cyber-magenta transition-colors">Overlord</button>
+                            </div>
+                            <button onclick="undoCheesbotMove()" class="px-3 py-1.5 rounded bg-cyber-bg border border-cyber-yellow/50 text-cyber-yellow hover:bg-cyber-yellow hover:text-cyber-bg transition-colors">
+                                <i class="fa-solid fa-rotate-left mr-1"></i> Undo
+                            </button>
+                            <button onclick="initCheesbotGame(); playSfx('powerup');" class="px-3 py-1.5 rounded bg-cyber-bg border border-cyber-magenta/50 text-cyber-magenta hover:bg-cyber-magenta hover:text-white transition-colors">
+                                <i class="fa-solid fa-plus mr-1"></i> New Match
+                            </button>
+                        </div>
+
+                        <!-- Touch / Mouse On-Screen Controls -->
+                        <div id="mobile-dpad" class="flex items-center gap-2">
+                            <button onclick="handleVirtualInput('LEFT')" aria-label="Move Left"
+                                class="w-11 h-11 rounded bg-cyber-bg border border-cyber-border hover:border-cyber-cyan active:bg-cyber-cyan active:text-cyber-bg text-slate-200 flex items-center justify-center">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <button onclick="handleVirtualInput('UP')" aria-label="Move Up"
+                                class="w-11 h-11 rounded bg-cyber-bg border border-cyber-border hover:border-cyber-cyan active:bg-cyber-cyan active:text-cyber-bg text-slate-200 flex items-center justify-center">
+                                <i class="fa-solid fa-chevron-up"></i>
+                            </button>
+                            <button onclick="handleVirtualInput('DOWN')" aria-label="Move Down"
+                                class="w-11 h-11 rounded bg-cyber-bg border border-cyber-border hover:border-cyber-cyan active:bg-cyber-cyan active:text-cyber-bg text-slate-200 flex items-center justify-center">
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                            <button onclick="handleVirtualInput('RIGHT')" aria-label="Move Right"
+                                class="w-11 h-11 rounded bg-cyber-bg border border-cyber-border hover:border-cyber-cyan active:bg-cyber-cyan active:text-cyber-bg text-slate-200 flex items-center justify-center">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                            <button onclick="handleVirtualInput('ACTION')" aria-label="Action Pulse"
+                                class="px-4 h-11 rounded bg-cyber-magenta/20 border border-cyber-magenta text-cyber-magenta hover:bg-cyber-magenta hover:text-white font-display text-xs font-bold uppercase tracking-wider">
+                                HACK / PULSE
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. FILTERABLE INDIE GAME VAULT -->
+        <section id="catalog" class="py-16 sm:py-24 border-b border-cyber-border bg-cyber-bg/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                    <div>
+                        <span class="font-mono text-xs text-cyber-magenta tracking-widest uppercase">// DIGITAL ARCHIVE &amp; BUILDS</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1">
+                            CYBER <span class="text-cyber-magenta">GAME VAULT</span>
+                        </h2>
+                    </div>
+
+                    <!-- Filter Buttons -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterGames('All')" data-filter="All"
+                            class="filter-btn active px-4 py-2 rounded font-mono text-xs uppercase border border-cyber-magenta bg-cyber-magenta text-white transition-all">
+                            All [06]
+                        </button>
+                        <button onclick="filterGames('Action')" data-filter="Action"
+                            class="filter-btn px-4 py-2 rounded font-mono text-xs uppercase border border-cyber-border bg-cyber-card text-slate-300 hover:border-cyber-cyan hover:text-cyber-cyan transition-all">
+                            Action
+                        </button>
+                        <button onclick="filterGames('Arcade')" data-filter="Arcade"
+                            class="filter-btn px-4 py-2 rounded font-mono text-xs uppercase border border-cyber-border bg-cyber-card text-slate-300 hover:border-cyber-cyan hover:text-cyber-cyan transition-all">
+                            Arcade
+                        </button>
+                        <button onclick="filterGames('Strategy')" data-filter="Strategy"
+                            class="filter-btn px-4 py-2 rounded font-mono text-xs uppercase border border-cyber-border bg-cyber-card text-slate-300 hover:border-cyber-cyan hover:text-cyber-cyan transition-all">
+                            Strategy
+                        </button>
+                        <button onclick="filterGames('Puzzle')" data-filter="Puzzle"
+                            class="filter-btn px-4 py-2 rounded font-mono text-xs uppercase border border-cyber-border bg-cyber-card text-slate-300 hover:border-cyber-cyan hover:text-cyber-cyan transition-all">
+                            Puzzle
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Game Cards Grid -->
+                <div id="games-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. DEVELOPER BIO & GITHUB PAGES DEPLOYMENT HUB -->
+        <section id="github-hub" class="py-16 sm:py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+                    <!-- Developer Bio Card -->
+                    <div class="lg:col-span-5 bg-cyber-card border border-cyber-purple/50 rounded-xl p-6 sm:p-8 cyber-cut flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-16 h-16 rounded-lg bg-gradient-to-br from-cyber-cyan via-cyber-purple to-cyber-magenta p-0.5">
+                                    <div class="w-full h-full bg-cyber-bg rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-user-astronaut text-2xl text-cyber-cyan"></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <span class="font-mono text-xs text-cyber-cyan">LEAD ARCHITECT</span>
+                                    <h3 class="font-display font-bold text-2xl text-white">UNBLOCKEDGAMESYAY</h3>
+                                    <p class="font-mono text-xs text-slate-400">Browser Arcade &amp; Web Builds</p>
+                                </div>
+                            </div>
+
+                            <p class="text-slate-300 leading-relaxed mb-6">
+                                Building zero-dependency browser games, Web Audio synthesizers, and futuristic interfaces designed to run effortlessly on <span class="text-cyber-yellow font-semibold">GitHub Pages</span>. Every pixel is crafted for instant playability without heavy engines.
+                            </p>
+
+                            <!-- GitHub Repo Aesthetic Stats -->
+                            <div class="grid grid-cols-3 gap-3 mb-6 font-mono text-center">
+                                <div class="p-3 rounded bg-cyber-bg border border-cyber-border">
+                                    <div class="text-cyber-cyan font-bold text-lg">05</div>
+                                    <div class="text-[11px] text-slate-400">MODULES</div>
+                                </div>
+                                <div class="p-3 rounded bg-cyber-bg border border-cyber-border">
+                                    <div class="text-cyber-yellow font-bold text-lg">60FPS</div>
+                                    <div class="text-[11px] text-slate-400">CANVAS</div>
+                                </div>
+                                <div class="p-3 rounded bg-cyber-bg border border-cyber-border">
+                                    <div class="text-cyber-magenta font-bold text-lg">MIT</div>
+                                    <div class="text-[11px] text-slate-400">LICENSE</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://github.com/new" target="_blank" rel="noopener noreferrer" onclick="playSfx('click')"
+                                class="flex-1 py-3 px-4 bg-white/5 hover:bg-cyber-cyan hover:text-cyber-bg border border-cyber-cyan/50 rounded font-display text-xs font-bold tracking-wider uppercase text-center transition-all">
+                                <i class="fa-brands fa-github mr-2"></i> Create GitHub Repo
+                            </a>
+                            <button onclick="copyShareUrl()"
+                                class="py-3 px-4 bg-cyber-magenta/15 hover:bg-cyber-magenta text-cyber-magenta hover:text-white border border-cyber-magenta/50 rounded font-display text-xs font-bold tracking-wider uppercase transition-all">
+                                <i class="fa-solid fa-share-nodes mr-1.5"></i> Share Site
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- GitHub Pages Instant Deployment Terminal -->
+                    <div class="lg:col-span-7 bg-cyber-card border border-cyber-yellow/40 rounded-xl p-6 sm:p-8 cyber-cut flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-brands fa-git-alt text-cyber-yellow text-xl"></i>
+                                    <h3 class="font-display font-bold text-xl text-white">GITHUB PAGES DEPLOY PROTOCOL</h3>
+                                </div>
+                                <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyber-yellow/10 text-cyber-yellow border border-cyber-yellow/30">
+                                    SINGLE-FILE READY
+                                </span>
+                            </div>
+
+                            <p class="text-slate-300 text-sm sm:text-base mb-5">
+                                Save this file as <code class="text-cyber-cyan font-mono">index.html</code> and upload it to a public GitHub repository, then enable <strong class="text-white">Settings &gt; Pages &gt; main / (root)</strong>:
+                            </p>
+
+                            <!-- Copyable Git Commands Block -->
+                            <div class="relative bg-[#04030a] border border-cyber-border rounded-lg p-4 font-mono text-xs sm:text-sm text-slate-300 overflow-x-auto">
+                                <button onclick="copyGitCommands()"
+                                    class="absolute top-3 right-3 px-3 py-1.5 rounded bg-cyber-cyan/15 hover:bg-cyber-cyan text-cyber-cyan hover:text-cyber-bg border border-cyber-cyan/40 text-xs font-bold transition-all flex items-center gap-1.5">
+                                    <i class="fa-regular fa-copy"></i> Copy CLI
+                                </button>
+<pre id="git-commands-code" class="leading-relaxed text-cyber-cyan/90 pr-20">git init
+git add index.html
+git commit -m "Deploy unblockedgamesyay arcade"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/unblockedgamesyay.git
+git push -u origin main</pre>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-cyber-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs text-slate-400">
+                            <span><i class="fa-solid fa-circle-check text-cyber-cyan mr-1.5"></i> Zero build tools or npm required</span>
+                            <span>Settings &gt; Pages &gt; Branch: <span class="text-cyber-yellow">main / (root)</span></span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-cyber-card border-t border-cyber-border py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="text-cyber-cyan font-bold">UNBLOCKEDGAMESYAY</span>
+                <span>//</span>
+                <span>BUILT FOR THE OPEN WEB &amp; GITHUB PAGES</span>
+            </div>
+            <div>
+                <span>SYS_STATUS: <span class="text-cyber-cyan">OPTIMAL</span></span>
+                <span class="mx-2">|</span>
+                <span>&copy; 2026 UNBLOCKEDGAMESYAY</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Game Details & Launch Modal -->
+    <div id="game-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="bg-cyber-card border-2 border-cyber-cyan rounded-xl max-w-xl w-full p-6 sm:p-8 cyber-cut shadow-neon-cyan relative">
+            <button onclick="closeGameModal()" aria-label="Close Modal"
+                class="absolute top-4 right-4 w-9 h-9 rounded bg-cyber-bg border border-cyber-border text-slate-400 hover:text-cyber-magenta hover:border-cyber-magenta flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-3">
+                <span id="modal-genre" class="px-2.5 py-0.5 rounded text-xs font-mono uppercase bg-cyber-magenta/20 text-cyber-magenta border border-cyber-magenta/40">
+                    ACTION
+                </span>
+                <span id="modal-rating" class="font-mono text-xs text-cyber-yellow">
+                    <i class="fa-solid fa-star"></i> 4.9 / 5.0
+                </span>
+            </div>
+
+            <h3 id="modal-title" class="font-display font-black text-2xl sm:text-3xl text-white mb-3">
+                GAME TITLE
+            </h3>
+
+            <p id="modal-description" class="text-slate-300 leading-relaxed mb-5">
+                Detailed game lore and mechanics overview.
+            </p>
+
+            <div class="bg-cyber-bg border border-cyber-border rounded-lg p-4 mb-6 font-mono text-xs space-y-2">
+                <div class="flex justify-between">
+                    <span class="text-slate-400">ENGINE:</span>
+                    <span id="modal-engine" class="text-cyber-cyan">HTML5 Canvas / WebAudio</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">BUILD VERSION:</span>
+                    <span id="modal-version" class="text-white">v1.4.2-stable</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">STATUS:</span>
+                    <span id="modal-status" class="text-cyber-yellow">PLAYABLE IN BROWSER</span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+                <button id="modal-launch-btn"
+                    class="flex-1 py-3 px-5 bg-cyber-cyan text-cyber-bg font-display font-bold text-xs tracking-widest uppercase cyber-btn-cut hover:bg-white transition-all shadow-neon-cyan">
+                    <i class="fa-solid fa-play mr-2"></i> Play Now
+                </button>
+                <button onclick="closeGameModal()"
+                    class="py-3 px-5 bg-cyber-bg border border-cyber-border text-slate-300 hover:text-white font-display font-bold text-xs tracking-widest uppercase rounded">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* -------------------------------------------------------------------
+           1. WEB AUDIO API RETRO-CYBERPUNK SYNTHESIZER
+        ------------------------------------------------------------------- */
+        let audioEnabled = true;
+        let audioCtx = null;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            const icon = document.getElementById('audio-icon');
+            const label = document.getElementById('audio-label');
+            if (audioEnabled) {
+                initAudioContext();
+                playSfx('powerup');
+                icon.className = 'fa-solid fa-volume-high';
+                label.textContent = 'SFX: ON';
+                showToast('Synthesizer Audio Enabled', 'cyan');
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-cyber-magenta';
+                label.textContent = 'SFX: OFF';
+                showToast('Synthesizer Audio Muted', 'magenta');
+            }
+        }
+
+        function playSfx(type) {
+            if (!audioEnabled) return;
+            try {
+                initAudioContext();
+                if (!audioCtx) return;
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'click' || type === 'hover') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(type === 'click' ? 620 : 440, now);
+                    osc.frequency.exponentialRampToValueAtTime(220, now + 0.06);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    osc.start(now);
+                    osc.stop(now + 0.065);
+                } else if (type === 'score' || type === 'chessCapture') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(980, now + 0.12);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+                    osc.start(now);
+                    osc.stop(now + 0.14);
+                } else if (type === 'bounce' || type === 'chessMove') {
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.exponentialRampToValueAtTime(480, now + 0.05);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                } else if (type === 'chessCheck') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(740, now);
+                    osc.frequency.linearRampToValueAtTime(420, now + 0.22);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
+                    osc.start(now);
+                    osc.stop(now + 0.24);
+                } else if (type === 'powerup') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(330, now);
+                    osc.frequency.exponentialRampToValueAtTime(880, now + 0.22);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'gameover') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(280, now);
+                    osc.frequency.exponentialRampToValueAtTime(75, now + 0.35);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+                    osc.start(now);
+                    osc.stop(now + 0.37);
+                }
+            } catch (e) {
+                // Ignore Web Audio restrictions if triggered before gesture
+            }
+        }
+
+        /* -------------------------------------------------------------------
+           2. TOAST NOTIFICATIONS, MOBILE NAV & CLIPBOARD HELPERS
+        ------------------------------------------------------------------- */
+        function showToast(message, accent = 'cyan') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const borderColor = accent === 'magenta'
+                ? 'border-cyber-magenta text-cyber-magenta'
+                : (accent === 'yellow' ? 'border-cyber-yellow text-cyber-yellow' : 'border-cyber-cyan text-cyber-cyan');
+
+            toast.className = `px-4 py-3 rounded bg-cyber-card border ${borderColor} font-mono text-xs shadow-lg transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid fa-terminal mr-2"></i>${message}`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        function toggleMobileMenu() {
+            playSfx('click');
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        function copyTextFallback(text, successMsg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => {
+                        playSfx('powerup');
+                        showToast(successMsg, 'cyan');
+                    })
+                    .catch(() => manualCopy(text, successMsg));
+            } else {
+                manualCopy(text, successMsg);
+            }
+        }
+
+        function manualCopy(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                playSfx('powerup');
+                showToast(successMsg, 'cyan');
+            } catch (e) {
+                showToast('Copy failed — select text manually', 'magenta');
+            }
+            ta.remove();
+        }
+
+        function copyGitCommands() {
+            const codeEl = document.getElementById('git-commands-code');
+            const text = codeEl ? codeEl.textContent : '';
+            copyTextFallback(text, 'Git deployment commands copied!');
+        }
+
+        function copyShareUrl() {
+            copyTextFallback(window.location.href, 'unblockedgamesyay URL copied!');
+        }
+
+        /* -------------------------------------------------------------------
+           3. FILTERABLE GAME VAULT & DETAILS MODAL
+        ------------------------------------------------------------------- */
+        const vaultGames = [
+            {
+                id: 'cyber-snake',
+                title: 'CYBER SNAKE // KAWA EDITION',
+                genre: 'Arcade',
+                rating: '4.9',
+                tags: ['SNAKE', 'KAWA CHEAT', '60FPS'],
+                description: 'Pilot a neon data-serpent across the grid, scoop crimson nodes, and type K-A-W-A in sequence to unleash 4x Hyper-Overdrive speed.',
+                engine: 'HTML5 Canvas + WebAudio Synth',
+                version: 'v2.4.0-kawa',
+                status: 'LIVE IN MINI-ARCADE',
+                arcadeKey: 'snake'
+            },
+            {
+                id: 'neon-breaker',
+                title: 'NEON BREAKER // ICE SMASH',
+                genre: 'Action',
+                rating: '4.8',
+                tags: ['BRICKBREAKER', 'REFLEX', 'PLASMA'],
+                description: 'Deflect high-energy plasma orbs off your cyber-paddle to shatter layered corporate firewall blocks before they breach containment.',
+                engine: 'HTML5 Canvas Physics',
+                version: 'v1.9.1-stable',
+                status: 'LIVE IN MINI-ARCADE',
+                arcadeKey: 'breaker'
+            },
+            {
+                id: 'hacker-reflex',
+                title: 'HACKER REFLEX // FREQUENCY LOCK',
+                genre: 'Puzzle',
+                rating: '4.7',
+                tags: ['TIMING', 'SECURITY', 'SCANNER'],
+                description: 'Time your pulse lock right as the crimson scanner sweeps across the yellow security window to penetrate deeper ICE layers.',
+                engine: 'HTML5 Canvas Timing Engine',
+                version: 'v1.6.0-stable',
+                status: 'LIVE IN MINI-ARCADE',
+                arcadeKey: 'hacker'
+            },
+            {
+                id: 'cheesbot-ai',
+                title: 'CHEESBOT v2.6 // NEURAL CHESS',
+                genre: 'Strategy',
+                rating: '5.0',
+                tags: ['CHESS', 'MINIMAX AI', 'TACTICS'],
+                description: 'Battle Cheesbot across Recruit, Netrunner, and Overlord AI tiers with full legal chess rules, castling, en passant, and move undo.',
+                engine: 'Alpha-Beta Minimax + Canvas',
+                version: 'v2.6.0-neural',
+                status: 'LIVE IN MINI-ARCADE',
+                arcadeKey: 'cheesbot'
+            },
+            {
+                id: 'slow-roads-io',
+                title: 'SLOW ROADS // PROCEDURAL DRIVE',
+                genre: 'Arcade',
+                rating: '4.9',
+                tags: ['DRIVING', 'ZEN', 'SLOWROADS.IO'],
+                description: 'Launch the official slowroads.io procedural driving experience inside the arcade frame or in a full browser tab.',
+                engine: 'External Web Embed (slowroads.io)',
+                version: 'LIVE WEB BUILD',
+                status: 'EMBEDDED IN ARCADE',
+                arcadeKey: 'slowroads'
+            },
+            {
+                id: 'grid-cipher',
+                title: 'GRID CIPHER // OVERCLOCK',
+                genre: 'Puzzle',
+                rating: '4.6',
+                tags: ['LOGIC', 'CYBERDECK', 'STATIC'],
+                description: 'Route power conduits through neon nodes and optimize circuit pathways for low-latency mainframe access.',
+                engine: 'HTML5 Canvas + LocalStorage',
+                version: 'v1.2.0-beta',
+                status: 'ARCHIVE BUILD',
+                arcadeKey: 'hacker'
+            }
+        ];
+
+        function renderGameVault(filter = 'All') {
+            const grid = document.getElementById('games-grid');
+            if (!grid) return;
+
+            const filtered = filter === 'All'
+                ? vaultGames
+                : vaultGames.filter(g => g.genre.toLowerCase() === filter.toLowerCase());
+
+            grid.innerHTML = filtered.map(game => `
+                <article class="bg-cyber-card border border-cyber-border hover:border-cyber-cyan rounded-xl p-6 cyber-cut transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-2.5 py-0.5 rounded font-mono text-xs uppercase bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/30">
+                                ${game.genre}
+                            </span>
+                            <span class="font-mono text-xs text-cyber-yellow">
+                                <i class="fa-solid fa-star"></i> ${game.rating}
+                            </span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-cyber-cyan transition-colors mb-2">
+                            ${game.title}
+                        </h3>
+
+                        <p class="text-slate-300 text-sm leading-relaxed mb-5">
+                            ${game.description}
+                        </p>
+
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            ${game.tags.map(tag => `
+                                <span class="px-2 py-0.5 rounded bg-cyber-bg border border-cyber-border font-mono text-[11px] text-slate-400">
+                                    #${tag}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 pt-4 border-t border-cyber-border">
+                        <button onclick="launchGameFromVault('${game.id}')"
+                            class="flex-1 py-2.5 px-4 bg-cyber-cyan/15 hover:bg-cyber-cyan text-cyber-cyan hover:text-cyber-bg border border-cyber-cyan/50 rounded font-display text-xs font-bold tracking-wider uppercase transition-all">
+                            <i class="fa-solid fa-play mr-1.5"></i> Play
+                        </button>
+                        <button onclick="openGameModal('${game.id}')"
+                            class="py-2.5 px-3.5 bg-cyber-bg hover:border-cyber-magenta text-slate-300 hover:text-cyber-magenta border border-cyber-border rounded font-mono text-xs uppercase transition-all">
+                            Specs
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function filterGames(genre) {
+            playSfx('click');
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isMatch = btn.getAttribute('data-filter') === genre;
+                btn.className = isMatch
+                    ? 'filter-btn active px-4 py-2 rounded font-mono text-xs uppercase border border-cyber-magenta bg-cyber-magenta text-white transition-all'
+                    : 'filter-btn px-4 py-2 rounded font-mono text-xs uppercase border border-cyber-border bg-cyber-card text-slate-300 hover:border-cyber-cyan hover:text-cyber-cyan transition-all';
+            });
+            renderGameVault(genre);
+        }
+
+        function openGameModal(gameId) {
+            const game = vaultGames.find(g => g.id === gameId);
+            if (!game) return;
+            playSfx('click');
+
+            document.getElementById('modal-genre').textContent = game.genre;
+            document.getElementById('modal-rating').innerHTML = `<i class="fa-solid fa-star"></i> ${game.rating} / 5.0`;
+            document.getElementById('modal-title').textContent = game.title;
+            document.getElementById('modal-description').textContent = game.description;
+            document.getElementById('modal-engine').textContent = game.engine;
+            document.getElementById('modal-version').textContent = game.version;
+            document.getElementById('modal-status').textContent = game.status;
+
+            const launchBtn = document.getElementById('modal-launch-btn');
+            launchBtn.onclick = () => {
+                closeGameModal();
+                launchGameFromVault(game.id);
+            };
+
+            const modal = document.getElementById('game-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGameModal() {
+            playSfx('click');
+            const modal = document.getElementById('game-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function launchGameFromVault(gameId) {
+            const game = vaultGames.find(g => g.id === gameId);
+            if (!game) return;
+            selectArcadeGame(game.arcadeKey);
+            const arcadeSection = document.getElementById('arcade');
+            if (arcadeSection) arcadeSection.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => startCurrentGame(), 180);
+        }
+
+        /* -------------------------------------------------------------------
+           4. ARCADE ENGINE, HIGH SCORES & 5 PLAYABLE MODULES
+        ------------------------------------------------------------------- */
+        let currentGame = 'snake';
+        let currentScore = 0;
+        let isGameRunning = false;
+        let animationFrameId = null;
+        let highScores = {
+            snake: 0,
+            breaker: 0,
+            hacker: 0,
+            cheesbot: 0,
+            slowroads: 0
+        };
+
+        const canvas = document.getElementById('arcade-canvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+
+        try {
+            const savedScores = JSON.parse(localStorage.getItem('unblockedgamesyay_highscores') || '{}');
+            highScores = { ...highScores, ...savedScores };
+        } catch (e) {
+            // Fallback to default in-memory scores if localStorage is restricted
+        }
+
+        function saveHighScores() {
+            try {
+                localStorage.setItem('unblockedgamesyay_highscores', JSON.stringify(highScores));
+            } catch (e) {
+                // Ignore storage quota errors
+            }
+        }
+
+        function updateScoreDisplays() {
+            const scoreEl = document.getElementById('arcade-score');
+            const highEl = document.getElementById('arcade-highscore');
+            const heroTotalEl = document.getElementById('hero-total-score');
+
+            if (scoreEl) scoreEl.textContent = currentScore;
+            if (highEl) highEl.textContent = highScores[currentGame] || 0;
+            if (heroTotalEl) {
+                const total = (highScores.snake || 0) + (highScores.breaker || 0) + (highScores.hacker || 0) + (highScores.cheesbot || 0);
+                heroTotalEl.textContent = String(total).padStart(4, '0');
+            }
+        }
+
+        function recordScore(newScore) {
+            currentScore = newScore;
+            if (currentScore > (highScores[currentGame] || 0)) {
+                highScores[currentGame] = currentScore;
+                saveHighScores();
+            }
+            updateScoreDisplays();
+        }
+
+        function recordCheesbotWin() {
+            highScores.cheesbot = Math.max(highScores.cheesbot || 0, currentScore);
+            saveHighScores();
+            updateScoreDisplays();
+        }
+
+        function resizeCanvas() {
+            const viewport = document.getElementById('arcade-viewport');
+            if (!viewport || !canvas) return;
+            const rect = viewport.getBoundingClientRect();
+            canvas.width = Math.max(300, Math.floor(rect.width));
+            canvas.height = Math.max(200, Math.floor(rect.height));
+
+            if (!isGameRunning) {
+                drawIdleGrid();
+            } else if (currentGame === 'cheesbot') {
+                renderCheesbotBoard();
+            }
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        function drawIdleGrid() {
+            if (!ctx || !canvas) return;
+            ctx.fillStyle = '#04030a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = 'rgba(0, 243, 255, 0.07)';
+            ctx.lineWidth = 1;
+            const step = 28;
+            for (let x = 0; x < canvas.width; x += step) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+            for (let y = 0; y < canvas.height; y += step) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+        }
+
+        const gameConfigs = {
+            snake: {
+                badge: 'MODULE 01',
+                title: 'CYBER SNAKE // GRID OVERDRIVE',
+                desc: 'Collect neon data nodes to grow your cyber-serpent. Avoid hitting the perimeter walls or your own plasma trail! Secret code: type KAWA.',
+                hint: '<span class="text-cyber-cyan font-bold">CONTROLS:</span> Arrow Keys / WASD, D-Pad, or Swipe on screen. Type <span class="text-cyber-yellow font-bold">KAWA</span> for speed boost!'
+            },
+            breaker: {
+                badge: 'MODULE 02',
+                title: 'NEON BREAKER // FIREWALL SMASH',
+                desc: 'Deflect the plasma orb with your cyber-paddle to shatter every corporate ICE block on the grid.',
+                hint: '<span class="text-cyber-magenta font-bold">CONTROLS:</span> Move Mouse / Drag Finger, Left & Right Arrows, or D-Pad.'
+            },
+            hacker: {
+                badge: 'MODULE 03',
+                title: 'HACKER REFLEX // ICE BREAKER',
+                desc: 'Press SPACE or tap HACK / PULSE when the magenta scanner aligns inside the yellow frequency window.',
+                hint: '<span class="text-cyber-yellow font-bold">CONTROLS:</span> Press Spacebar, Tap Canvas, or click HACK / PULSE.'
+            },
+            cheesbot: {
+                badge: 'MODULE 04',
+                title: 'CHEESBOT v2.6 // NEURAL CHESS AI',
+                desc: 'Command the Cyan fleet against Cheesbot’s Magenta neural core. Click a piece to view legal moves and checkmate the AI.',
+                hint: '<span class="text-cyber-cyan font-bold">CONTROLS:</span> Click or tap a Cyan piece, then click a highlighted destination square.'
+            },
+            slowroads: {
+                badge: 'MODULE 05',
+                title: 'SLOW ROADS // OFFICIAL WEB EDITION (SLOWROADS.IO)',
+                desc: 'Launch the actual Slow Roads endless 3D procedural driving game right inside the arcade frame, or open slowroads.io in a dedicated tab.',
+                hint: '<span class="text-cyber-yellow font-bold">SLOW ROADS CONTROLS:</span> WASD / Arrow Keys to drive, Space to handbrake, R to reset car, C to switch camera.'
+            }
+        };
+
+        function reloadSlowRoadsFrame() {
+            playSfx('click');
+            const iframe = document.getElementById('slowroads-iframe');
+            if (iframe) {
+                iframe.src = 'https://slowroads.io/';
+                showToast('Reloading slowroads.io...', 'yellow');
+            }
+        }
+
+        function fullscreenSlowRoadsFrame() {
+            playSfx('click');
+            const iframe = document.getElementById('slowroads-iframe');
+            if (iframe && iframe.requestFullscreen) {
+                iframe.requestFullscreen().catch(() => {
+                    window.open('https://slowroads.io/', '_blank', 'noopener,noreferrer');
+                });
+            }
+        }
+
+        function selectArcadeGame(gameKey) {
+            playSfx('click');
+            isGameRunning = false;
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+
+            currentGame = gameKey;
+            currentScore = 0;
+            updateScoreDisplays();
+
+            const viewport = document.getElementById('arcade-viewport');
+            const dpad = document.getElementById('mobile-dpad');
+            const cbControls = document.getElementById('cheesbot-controls');
+            const srControls = document.getElementById('slowroads-controls');
+            const srContainer = document.getElementById('slowroads-embed-container');
+            const extBtn = document.getElementById('overlay-external-btn');
+
+            if (gameKey !== 'slowroads' && srContainer) {
+                srContainer.classList.add('hidden');
+                srContainer.classList.remove('flex');
+                const iframe = document.getElementById('slowroads-iframe');
+                if (iframe) iframe.src = 'about:blank';
+            }
+
+            if (gameKey === 'cheesbot') {
+                viewport.classList.remove('aspect-[16/10]', 'sm:aspect-[16/9]', 'max-h-[520px]');
+                viewport.classList.add('aspect-[4/3]', 'sm:aspect-[16/11]', 'max-h-[580px]');
+                dpad.classList.add('hidden');
+                cbControls.classList.remove('hidden');
+                cbControls.classList.add('flex');
+                srControls.classList.add('hidden');
+                srControls.classList.remove('flex');
+                extBtn.classList.add('hidden');
+            } else if (gameKey === 'slowroads') {
+                viewport.classList.remove('aspect-[4/3]', 'sm:aspect-[16/11]', 'max-h-[520px]');
+                viewport.classList.add('aspect-[16/10]', 'sm:aspect-[16/9]', 'max-h-[600px]');
+                dpad.classList.add('hidden');
+                cbControls.classList.add('hidden');
+                cbControls.classList.remove('flex');
+                srControls.classList.remove('hidden');
+                srControls.classList.add('flex');
+                extBtn.classList.remove('hidden');
+            } else {
+                viewport.classList.add('aspect-[16/10]', 'sm:aspect-[16/9]', 'max-h-[520px]');
+                viewport.classList.remove('aspect-[4/3]', 'sm:aspect-[16/11]', 'max-h-[580px]', 'max-h-[600px]');
+                dpad.classList.remove('hidden');
+                cbControls.classList.add('hidden');
+                cbControls.classList.remove('flex');
+                srControls.classList.add('hidden');
+                srControls.classList.remove('flex');
+                extBtn.classList.add('hidden');
+            }
+
+            document.querySelectorAll('.arcade-tab').forEach(tab => {
+                tab.className = 'arcade-tab px-4 py-2.5 rounded font-display text-xs font-bold tracking-wider uppercase border border-cyber-border bg-cyber-card text-slate-300 hover:border-cyber-cyan hover:text-cyber-cyan transition-all';
+            });
+            const activeTab = document.getElementById(`tab-${gameKey}`);
+            if (activeTab) {
+                activeTab.className = 'arcade-tab px-4 py-2.5 rounded font-display text-xs font-bold tracking-wider uppercase border border-cyber-cyan bg-cyber-cyan text-cyber-bg shadow-neon-cyan transition-all';
+            }
+
+            const cfg = gameConfigs[gameKey];
+            document.getElementById('arcade-game-badge').textContent = cfg.badge;
+            document.getElementById('arcade-game-title').textContent = cfg.title;
+            document.getElementById('arcade-controls-hint').innerHTML = cfg.hint;
+
+            const overlayIcon = document.getElementById('overlay-icon');
+            overlayIcon.innerHTML = gameKey === 'cheesbot'
+                ? '<i class="fa-solid fa-chess-knight"></i>'
+                : (gameKey === 'slowroads' ? '<i class="fa-solid fa-road"></i>' : '<i class="fa-solid fa-gamepad"></i>');
+
+            document.getElementById('overlay-title').textContent = gameKey === 'cheesbot'
+                ? 'NEURAL LINK READY'
+                : (gameKey === 'slowroads' ? 'SLOWROADS.IO // READY' : 'SYSTEM READY');
+            document.getElementById('overlay-desc').textContent = cfg.desc;
+            document.getElementById('overlay-start-btn').innerHTML = gameKey === 'cheesbot'
+                ? '<i class="fa-solid fa-chess mr-2"></i> Initialize Chess Match'
+                : (gameKey === 'slowroads' ? '<i class="fa-solid fa-road mr-2"></i> Launch Slow Roads' : '<i class="fa-solid fa-bolt mr-2"></i> Start Simulation');
+            document.getElementById('arcade-overlay').classList.remove('hidden');
+
+            resizeCanvas();
+        }
+
+        function triggerGameOver(finalMsg, isVictory = false) {
+            isGameRunning = false;
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            playSfx(isVictory ? 'powerup' : 'gameover');
+
+            document.getElementById('overlay-title').textContent = isVictory ? 'CHECKMATE // SYSTEM BREACHED' : 'CONNECTION TERMINATED';
+            document.getElementById('overlay-desc').textContent = `${finalMsg} // Match Score: ${currentScore}`;
+            document.getElementById('overlay-start-btn').innerHTML = '<i class="fa-solid fa-rotate-right mr-2"></i> Reboot Simulation';
+            document.getElementById('arcade-overlay').classList.remove('hidden');
+        }
+
+        function startCurrentGame() {
+            playSfx('powerup');
+            document.getElementById('arcade-overlay').classList.add('hidden');
+            currentScore = 0;
+            updateScoreDisplays();
+            isGameRunning = true;
+
+            if (currentGame === 'snake') initSnakeGame();
+            else if (currentGame === 'breaker') initBreakerGame();
+            else if (currentGame === 'hacker') initHackerGame();
+            else if (currentGame === 'cheesbot') initCheesbotGame();
+            else if (currentGame === 'slowroads') initSlowRoadsGame();
+        }
+
+        /* --- GAME 1: CYBER SNAKE --- */
+        let snakeState = {
+            cellSize: 20,
+            cols: 20,
+            rows: 14,
+            body: [],
+            dir: { x: 1, y: 0 },
+            nextDir: { x: 1, y: 0 },
+            food: { x: 10, y: 7 },
+            lastStep: 0,
+            stepInterval: 110,
+            baseInterval: 110,
+            cheatBuffer: '',
+            overdriveUntil: 0
+        };
+
+        function activateSnakeKawaCheat() {
+            const now = performance.now();
+            snakeState.overdriveUntil = now + 10000;
+            playSfx('powerup');
+            showToast('CHEAT CODE [KAWA] ACTIVATED // HYPER-SPEED OVERDRIVE!', 'yellow');
+        }
+
+        function initSnakeGame() {
+            resizeCanvas();
+            snakeState.cellSize = Math.max(16, Math.floor(Math.min(canvas.width / 26, canvas.height / 16)));
+            snakeState.cols = Math.floor(canvas.width / snakeState.cellSize);
+            snakeState.rows = Math.floor(canvas.height / snakeState.cellSize);
+
+            const startX = Math.floor(snakeState.cols / 2);
+            const startY = Math.floor(snakeState.rows / 2);
+            snakeState.body = [
+                { x: startX, y: startY },
+                { x: startX - 1, y: startY },
+                { x: startX - 2, y: startY }
+            ];
+            snakeState.dir = { x: 1, y: 0 };
+            snakeState.nextDir = { x: 1, y: 0 };
+            snakeState.baseInterval = 110;
+            snakeState.stepInterval = 110;
+            snakeState.cheatBuffer = '';
+            snakeState.overdriveUntil = 0;
+            snakeState.lastStep = performance.now();
+            spawnSnakeFood();
+            animationFrameId = requestAnimationFrame(loopSnake);
+        }
+
+        function spawnSnakeFood() {
+            let valid = false;
+            while (!valid) {
+                const fx = Math.floor(Math.random() * snakeState.cols);
+                const fy = Math.floor(Math.random() * snakeState.rows);
+                valid = !snakeState.body.some(seg => seg.x === fx && seg.y === fy);
+                if (valid) snakeState.food = { x: fx, y: fy };
+            }
+        }
+
+        function loopSnake(timestamp) {
+            if (!isGameRunning || currentGame !== 'snake') return;
+
+            const isOverdrive = timestamp < snakeState.overdriveUntil;
+            const activeInterval = isOverdrive
+                ? Math.max(18, Math.floor(snakeState.baseInterval * 0.24))
+                : snakeState.baseInterval;
+
+            if (timestamp - snakeState.lastStep >= activeInterval) {
+                snakeState.lastStep = timestamp;
+                snakeState.dir = { ...snakeState.nextDir };
+
+                const head = {
+                    x: snakeState.body[0].x + snakeState.dir.x,
+                    y: snakeState.body[0].y + snakeState.dir.y
+                };
+
+                if (
+                    head.x < 0 || head.x >= snakeState.cols ||
+                    head.y < 0 || head.y >= snakeState.rows ||
+                    snakeState.body.some(seg => seg.x === head.x && seg.y === head.y)
+                ) {
+                    triggerGameOver('Serpent neural link severed on impact.');
+                    return;
+                }
+
+                snakeState.body.unshift(head);
+
+                if (head.x === snakeState.food.x && head.y === snakeState.food.y) {
+                    playSfx('score');
+                    recordScore(currentScore + (isOverdrive ? 150 : 50));
+                    snakeState.baseInterval = Math.max(58, snakeState.baseInterval - 2);
+                    spawnSnakeFood();
+                } else {
+                    snakeState.body.pop();
+                }
+            }
+
+            drawIdleGrid();
+            const cs = snakeState.cellSize;
+            const offsetX = Math.floor((canvas.width - snakeState.cols * cs) / 2);
+            const offsetY = Math.floor((canvas.height - snakeState.rows * cs) / 2);
+
+            ctx.strokeStyle = isOverdrive ? '#fcee0a' : 'rgba(0, 243, 255, 0.35)';
+            ctx.lineWidth = isOverdrive ? 3 : 2;
+            ctx.strokeRect(offsetX, offsetY, snakeState.cols * cs, snakeState.rows * cs);
+
+            ctx.fillStyle = '#ff0055';
+            ctx.shadowColor = '#ff0055';
+            ctx.shadowBlur = 12;
+            ctx.fillRect(
+                offsetX + snakeState.food.x * cs + 3,
+                offsetY + snakeState.food.y * cs + 3,
+                cs - 6,
+                cs - 6
+            );
+
+            snakeState.body.forEach((seg, idx) => {
+                if (isOverdrive) {
+                    ctx.fillStyle = idx === 0 ? '#ffffff' : (idx % 2 === 0 ? '#fcee0a' : '#ff0055');
+                    ctx.shadowColor = '#fcee0a';
+                    ctx.shadowBlur = 14;
+                } else {
+                    ctx.fillStyle = idx === 0 ? '#fcee0a' : '#00f3ff';
+                    ctx.shadowColor = idx === 0 ? '#fcee0a' : '#00f3ff';
+                    ctx.shadowBlur = idx === 0 ? 12 : 6;
+                }
+                ctx.fillRect(
+                    offsetX + seg.x * cs + 1.5,
+                    offsetY + seg.y * cs + 1.5,
+                    cs - 3,
+                    cs - 3
+                );
+            });
+            ctx.shadowBlur = 0;
+
+            if (isOverdrive) {
+                const secsLeft = ((snakeState.overdriveUntil - timestamp) / 1000).toFixed(1);
+                ctx.font = 'bold 12px "Orbitron", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#fcee0a';
+                ctx.fillText(`⚡ KAWA HYPER-OVERDRIVE // ${secsLeft}s (4X SPEED & 3X PTS) ⚡`, canvas.width / 2, Math.max(18, offsetY - 6));
+            }
+
+            animationFrameId = requestAnimationFrame(loopSnake);
+        }
+
+        /* --- GAME 2: NEON BREAKER --- */
+        let breakerState = {
+            paddleW: 110,
+            paddleH: 12,
+            paddleX: 0,
+            ballX: 0,
+            ballY: 0,
+            ballVX: 4,
+            ballVY: -4,
+            ballR: 7,
+            bricks: [],
+            moveLeft: false,
+            moveRight: false
+        };
+
+        function initBreakerGame() {
+            resizeCanvas();
+            breakerState.paddleW = Math.max(85, Math.floor(canvas.width * 0.16));
+            breakerState.paddleX = (canvas.width - breakerState.paddleW) / 2;
+            breakerState.ballX = canvas.width / 2;
+            breakerState.ballY = canvas.height - 45;
+            const speed = Math.max(3.8, canvas.width * 0.0062);
+            breakerState.ballVX = speed * (Math.random() > 0.5 ? 1 : -1);
+            breakerState.ballVY = -speed;
+            breakerState.moveLeft = false;
+            breakerState.moveRight = false;
+
+            buildBreakerBricks();
+            animationFrameId = requestAnimationFrame(loopBreaker);
+        }
+
+        function buildBreakerBricks() {
+            breakerState.bricks = [];
+            const rows = 4;
+            const cols = 8;
+            const pad = 8;
+            const sideMargin = 24;
+            const brickW = (canvas.width - sideMargin * 2 - pad * (cols - 1)) / cols;
+            const brickH = 18;
+            const palette = ['#ff0055', '#9d00ff', '#00f3ff', '#fcee0a'];
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    breakerState.bricks.push({
+                        x: sideMargin + c * (brickW + pad),
+                        y: 36 + r * (brickH + pad),
+                        w: brickW,
+                        h: brickH,
+                        color: palette[r % palette.length],
+                        alive: true
+                    });
+                }
+            }
+        }
+
+        function loopBreaker() {
+            if (!isGameRunning || currentGame !== 'breaker') return;
+
+            const paddleSpeed = Math.max(7, canvas.width * 0.013);
+            if (breakerState.moveLeft) breakerState.paddleX -= paddleSpeed;
+            if (breakerState.moveRight) breakerState.paddleX += paddleSpeed;
+            breakerState.paddleX = Math.max(8, Math.min(canvas.width - breakerState.paddleW - 8, breakerState.paddleX));
+
+            breakerState.ballX += breakerState.ballVX;
+            breakerState.ballY += breakerState.ballVY;
+
+            if (breakerState.ballX - breakerState.ballR <= 0 || breakerState.ballX + breakerState.ballR >= canvas.width) {
+                breakerState.ballVX *= -1;
+                playSfx('bounce');
+            }
+            if (breakerState.ballY - breakerState.ballR <= 0) {
+                breakerState.ballVY *= -1;
+                playSfx('bounce');
+            }
+
+            const paddleY = canvas.height - 26;
+            if (
+                breakerState.ballVY > 0 &&
+                breakerState.ballY + breakerState.ballR >= paddleY &&
+                breakerState.ballY - breakerState.ballR <= paddleY + breakerState.paddleH &&
+                breakerState.ballX >= breakerState.paddleX &&
+                breakerState.ballX <= breakerState.paddleX + breakerState.paddleW
+            ) {
+                const hitOffset = (breakerState.ballX - (breakerState.paddleX + breakerState.paddleW / 2)) / (breakerState.paddleW / 2);
+                const speed = Math.hypot(breakerState.ballVX, breakerState.ballVY) * 1.015;
+                const angle = hitOffset * (Math.PI / 3);
+                breakerState.ballVX = speed * Math.sin(angle);
+                breakerState.ballVY = -Math.abs(speed * Math.cos(angle));
+                playSfx('bounce');
+            }
+
+            if (breakerState.ballY - breakerState.ballR > canvas.height) {
+                triggerGameOver('Plasma orb breached containment field.');
+                return;
+            }
+
+            let remaining = 0;
+            for (const b of breakerState.bricks) {
+                if (!b.alive) continue;
+                remaining++;
+                if (
+                    breakerState.ballX + breakerState.ballR > b.x &&
+                    breakerState.ballX - breakerState.ballR < b.x + b.w &&
+                    breakerState.ballY + breakerState.ballR > b.y &&
+                    breakerState.ballY - breakerState.ballR < b.y + b.h
+                ) {
+                    b.alive = false;
+                    remaining--;
+                    breakerState.ballVY *= -1;
+                    playSfx('score');
+                    recordScore(currentScore + 100);
+                    break;
+                }
+            }
+
+            if (remaining === 0) {
+                playSfx('powerup');
+                recordScore(currentScore + 500);
+                buildBreakerBricks();
+            }
+
+            drawIdleGrid();
+
+            for (const b of breakerState.bricks) {
+                if (!b.alive) continue;
+                ctx.fillStyle = b.color;
+                ctx.shadowColor = b.color;
+                ctx.shadowBlur = 8;
+                ctx.fillRect(b.x, b.y, b.w, b.h);
+            }
+
+            ctx.fillStyle = '#00f3ff';
+            ctx.shadowColor = '#00f3ff';
+            ctx.shadowBlur = 12;
+            ctx.fillRect(breakerState.paddleX, paddleY, breakerState.paddleW, breakerState.paddleH);
+
+            ctx.beginPath();
+            ctx.arc(breakerState.ballX, breakerState.ballY, breakerState.ballR, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowColor = '#fcee0a';
+            ctx.shadowBlur = 14;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            animationFrameId = requestAnimationFrame(loopBreaker);
+        }
+
+        /* --- GAME 3: HACKER REFLEX --- */
+        let hackerState = {
+            cursorPos: 0.1,
+            cursorDir: 1,
+            speed: 0.014,
+            targetStart: 0.4,
+            targetWidth: 0.22,
+            level: 1
+        };
+
+        function initHackerGame() {
+            resizeCanvas();
+            hackerState.cursorPos = 0.05;
+            hackerState.cursorDir = 1;
+            hackerState.speed = 0.013;
+            hackerState.targetWidth = 0.24;
+            hackerState.level = 1;
+            randomizeHackerTarget();
+            animationFrameId = requestAnimationFrame(loopHacker);
+        }
+
+        function randomizeHackerTarget() {
+            hackerState.targetStart = 0.1 + Math.random() * (0.8 - hackerState.targetWidth);
+        }
+
+        function attemptHackerLock() {
+            if (!isGameRunning || currentGame !== 'hacker') return;
+            const inZone = hackerState.cursorPos >= hackerState.targetStart &&
+                           hackerState.cursorPos <= hackerState.targetStart + hackerState.targetWidth;
+
+            if (inZone) {
+                playSfx('score');
+                hackerState.level += 1;
+                recordScore(currentScore + 150 * hackerState.level);
+                hackerState.speed = Math.min(0.036, hackerState.speed + 0.0022);
+                hackerState.targetWidth = Math.max(0.08, hackerState.targetWidth - 0.014);
+                randomizeHackerTarget();
+            } else {
+                triggerGameOver(`ICE firewall traced intrusion at Node LVL ${hackerState.level}.`);
+            }
+        }
+
+        function loopHacker() {
+            if (!isGameRunning || currentGame !== 'hacker') return;
+
+            hackerState.cursorPos += hackerState.cursorDir * hackerState.speed;
+            if (hackerState.cursorPos >= 1) {
+                hackerState.cursorPos = 1;
+                hackerState.cursorDir = -1;
+            } else if (hackerState.cursorPos <= 0) {
+                hackerState.cursorPos = 0;
+                hackerState.cursorDir = 1;
+            }
+
+            drawIdleGrid();
+
+            const barW = Math.min(canvas.width * 0.82, 560);
+            const barH = 38;
+            const barX = (canvas.width - barW) / 2;
+            const barY = (canvas.height - barH) / 2;
+
+            ctx.fillStyle = '#00f3ff';
+            ctx.font = 'bold 14px "Orbitron", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`FIREWALL NODE // SECURITY LAYER 0${hackerState.level}`, canvas.width / 2, barY - 26);
+
+            ctx.fillStyle = '#0d0b1e';
+            ctx.strokeStyle = '#00f3ff';
+            ctx.lineWidth = 2;
+            ctx.fillRect(barX, barY, barW, barH);
+            ctx.strokeRect(barX, barY, barW, barH);
+
+            const tzX = barX + hackerState.targetStart * barW;
+            const tzW = hackerState.targetWidth * barW;
+            ctx.fillStyle = 'rgba(252, 238, 10, 0.35)';
+            ctx.fillRect(tzX, barY + 2, tzW, barH - 4);
+            ctx.strokeStyle = '#fcee0a';
+            ctx.strokeRect(tzX, barY + 2, tzW, barH - 4);
+
+            const curX = barX + hackerState.cursorPos * barW;
+            ctx.fillStyle = '#ff0055';
+            ctx.shadowColor = '#ff0055';
+            ctx.shadowBlur = 14;
+            ctx.fillRect(curX - 3, barY - 6, 6, barH + 12);
+            ctx.shadowBlur = 0;
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '12px "Share Tech Mono", monospace';
+            ctx.fillText('[ PRESS SPACE OR TAP TO LOCK FREQUENCY ]', canvas.width / 2, barY + barH + 32);
+
+            animationFrameId = requestAnimationFrame(loopHacker);
+        }
+
+        /* --- GAME 4: CHEESBOT v2.6 (FULL CHESS RULES + ALPHA-BETA AI) --- */
+        const PIECE_UNICODE = {
+            wK: '♔', wQ: '♕', wR: '♖', wB: '♗', wN: '♘', wP: '♙',
+            bK: '♚', bQ: '♛', bR: '♜', bB: '♝', bN: '♞', bP: '♟'
+        };
+
+        const PIECE_VALUES = {
+            P: 100, N: 320, B: 330, R: 500, Q: 900, K: 20000
+        };
+
+        const PST_PAWN = [
+            [ 0,  0,  0,  0,  0,  0,  0,  0],
+            [50, 50, 50, 50, 50, 50, 50, 50],
+            [10, 10, 20, 30, 30, 20, 10, 10],
+            [ 5,  5, 10, 25, 25, 10,  5,  5],
+            [ 0,  0,  0, 20, 20,  0,  0,  0],
+            [ 5, -5,-10,  0,  0,-10, -5,  5],
+            [ 5, 10, 10,-20,-20, 10, 10,  5],
+            [ 0,  0,  0,  0,  0,  0,  0,  0]
+        ];
+
+        const PST_KNIGHT = [
+            [-50,-40,-30,-30,-30,-30,-40,-50],
+            [-40,-20,  0,  0,  0,  0,-20,-40],
+            [-30,  0, 10, 15, 15, 10,  0,-30],
+            [-30,  5, 15, 20, 20, 15,  5,-30],
+            [-30,  0, 15, 20, 20, 15,  0,-30],
+            [-30,  5, 10, 15, 15, 10,  5,-30],
+            [-40,-20,  0,  5,  5,  0,-20,-40],
+            [-50,-40,-30,-30,-30,-30,-40,-50]
+        ];
+
+        const PST_BISHOP = [
+            [-20,-10,-10,-10,-10,-10,-10,-20],
+            [-10,  0,  0,  0,  0,  0,  0,-10],
+            [-10,  0,  5, 10, 10,  5,  0,-10],
+            [-10,  5,  5, 10, 10,  5,  5,-10],
+            [-10,  0, 10, 10, 10, 10,  0,-10],
+            [-10, 10, 10, 10, 10, 10, 10,-10],
+            [-10,  5,  0,  0,  0,  0,  5,-10],
+            [-20,-10,-10,-10,-10,-10,-10,-20]
+        ];
+
+        let cheesbotState = {
+            board: [],
+            turn: 'w',
+            selected: null,
+            legalMovesForSelected: [],
+            lastMove: null,
+            aiDifficulty: 2,
+            aiThinking: false,
+            statusMessage: 'YOUR MOVE // CYAN FLEET',
+            history: [],
+            castling: { wK: true, wQ: true, bK: true, bQ: true },
+            enPassant: null,
+            boardGeometry: { x: 0, y: 0, size: 0, sq: 0 }
+        };
+
+        function setCheesbotDifficulty(level) {
+            playSfx('click');
+            cheesbotState.aiDifficulty = level;
+            [1, 2, 3].forEach(lvl => {
+                const btn = document.getElementById(`cb-diff-${lvl}`);
+                if (!btn) return;
+                if (lvl === level) {
+                    btn.className = 'cb-diff-btn px-2.5 py-1 rounded bg-cyber-cyan text-cyber-bg font-bold transition-colors';
+                } else {
+                    btn.className = 'cb-diff-btn px-2.5 py-1 rounded text-slate-300 hover:text-cyber-cyan transition-colors';
+                }
+            });
+            const labels = { 1: 'RECRUIT', 2: 'NETRUNNER', 3: 'OVERLORD' };
+            showToast(`Cheesbot AI Tier: ${labels[level]}`, 'cyan');
+        }
+
+        function createInitialChessBoard() {
+            return [
+                ['bR', 'bN', 'bB', 'bQ', 'bK', 'bB', 'bN', 'bR'],
+                ['bP', 'bP', 'bP', 'bP', 'bP', 'bP', 'bP', 'bP'],
+                [null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null],
+                ['wP', 'wP', 'wP', 'wP', 'wP', 'wP', 'wP', 'wP'],
+                ['wR', 'wN', 'wB', 'wQ', 'wK', 'wB', 'wN', 'wR']
+            ];
+        }
+
+        function initCheesbotGame() {
+            resizeCanvas();
+            cheesbotState.board = createInitialChessBoard();
+            cheesbotState.turn = 'w';
+            cheesbotState.selected = null;
+            cheesbotState.legalMovesForSelected = [];
+            cheesbotState.lastMove = null;
+            cheesbotState.aiThinking = false;
+            cheesbotState.statusMessage = 'YOUR MOVE // CYAN FLEET';
+            cheesbotState.history = [];
+            cheesbotState.castling = { wK: true, wQ: true, bK: true, bQ: true };
+            cheesbotState.enPassant = null;
+            renderCheesbotBoard();
+        }
+
+        function cloneChessState(board, castling, enPassant) {
+            return {
+                board: board.map(row => row.slice()),
+                castling: { ...castling },
+                enPassant: enPassant ? { ...enPassant } : null
+            };
+        }
+
+        function inBounds(r, c) {
+            return r >= 0 && r < 8 && c >= 0 && c < 8;
+        }
+
+        function generatePseudoMovesForPiece(board, r, c, castling, enPassant) {
+            const piece = board[r][c];
+            if (!piece) return [];
+            const color = piece[0];
+            const type = piece[1];
+            const enemy = color === 'w' ? 'b' : 'w';
+            const moves = [];
+
+            const addMove = (toR, toC, flags = {}) => {
+                moves.push({ fromR: r, fromC: c, toR, toC, piece, captured: board[toR][toC], ...flags });
+            };
+
+            if (type === 'P') {
+                const dir = color === 'w' ? -1 : 1;
+                const startRow = color === 'w' ? 6 : 1;
+                const promoRow = color === 'w' ? 0 : 7;
+
+                if (inBounds(r + dir, c) && !board[r + dir][c]) {
+                    addMove(r + dir, c, { promote: (r + dir === promoRow) ? `${color}Q` : null });
+                    if (r === startRow && !board[r + dir * 2][c]) {
+                        addMove(r + dir * 2, c, { doublePawn: true });
+                    }
+                }
+                for (const dc of [-1, 1]) {
+                    const nr = r + dir;
+                    const nc = c + dc;
+                    if (!inBounds(nr, nc)) continue;
+                    const target = board[nr][nc];
+                    if (target && target[0] === enemy) {
+                        addMove(nr, nc, { promote: (nr === promoRow) ? `${color}Q` : null });
+                    } else if (enPassant && enPassant.r === nr && enPassant.c === nc) {
+                        addMove(nr, nc, { isEnPassant: true, captured: `${enemy}P` });
+                    }
+                }
+            } else if (type === 'N') {
+                const jumps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+                for (const [dr, dc] of jumps) {
+                    const nr = r + dr, nc = c + dc;
+                    if (inBounds(nr, nc) && (!board[nr][nc] || board[nr][nc][0] === enemy)) {
+                        addMove(nr, nc);
+                    }
+                }
+            } else if (type === 'B' || type === 'R' || type === 'Q') {
+                const dirs = [];
+                if (type === 'B' || type === 'Q') dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
+                if (type === 'R' || type === 'Q') dirs.push([-1,0],[1,0],[0,-1],[0,1]);
+                for (const [dr, dc] of dirs) {
+                    let nr = r + dr, nc = c + dc;
+                    while (inBounds(nr, nc)) {
+                        if (!board[nr][nc]) {
+                            addMove(nr, nc);
+                        } else {
+                            if (board[nr][nc][0] === enemy) addMove(nr, nc);
+                            break;
+                        }
+                        nr += dr;
+                        nc += dc;
+                    }
+                }
+            } else if (type === 'K') {
+                for (let dr = -1; dr <= 1; dr++) {
+                    for (let dc = -1; dc <= 1; dc++) {
+                        if (dr === 0 && dc === 0) continue;
+                        const nr = r + dr, nc = c + dc;
+                        if (inBounds(nr, nc) && (!board[nr][nc] || board[nr][nc][0] === enemy)) {
+                            addMove(nr, nc);
+                        }
+                    }
+                }
+                const homeRow = color === 'w' ? 7 : 0;
+                if (r === homeRow && c === 4 && !isKingInCheck(board, color)) {
+                    if (castling[`${color}K`] && !board[homeRow][5] && !board[homeRow][6] && board[homeRow][7] === `${color}R`) {
+                        if (!isSquareAttacked(board, homeRow, 5, enemy) && !isSquareAttacked(board, homeRow, 6, enemy)) {
+                            addMove(homeRow, 6, { castle: 'K' });
+                        }
+                    }
+                    if (castling[`${color}Q`] && !board[homeRow][3] && !board[homeRow][2] && !board[homeRow][1] && board[homeRow][0] === `${color}R`) {
+                        if (!isSquareAttacked(board, homeRow, 3, enemy) && !isSquareAttacked(board, homeRow, 2, enemy)) {
+                            addMove(homeRow, 2, { castle: 'Q' });
+                        }
+                    }
+                }
+            }
+            return moves;
+        }
+
+        function isSquareAttacked(board, targetR, targetC, attackerColor) {
+            const pawnDir = attackerColor === 'w' ? 1 : -1;
+            for (const dc of [-1, 1]) {
+                const pr = targetR + pawnDir, pc = targetC + dc;
+                if (inBounds(pr, pc) && board[pr][pc] === `${attackerColor}P`) return true;
+            }
+            const jumps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+            for (const [dr, dc] of jumps) {
+                const nr = targetR + dr, nc = targetC + dc;
+                if (inBounds(nr, nc) && board[nr][nc] === `${attackerColor}N`) return true;
+            }
+            for (let dr = -1; dr <= 1; dr++) {
+                for (let dc = -1; dc <= 1; dc++) {
+                    if (dr === 0 && dc === 0) continue;
+                    const kr = targetR + dr, kc = targetC + dc;
+                    if (inBounds(kr, kc) && board[kr][kc] === `${attackerColor}K`) return true;
+                }
+            }
+            for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
+                let nr = targetR + dr, nc = targetC + dc;
+                while (inBounds(nr, nc)) {
+                    const p = board[nr][nc];
+                    if (p) {
+                        if (p === `${attackerColor}R` || p === `${attackerColor}Q`) return true;
+                        break;
+                    }
+                    nr += dr;
+                    nc += dc;
+                }
+            }
+            for (const [dr, dc] of [[-1,-1],[-1,1],[1,-1],[1,1]]) {
+                let nr = targetR + dr, nc = targetC + dc;
+                while (inBounds(nr, nc)) {
+                    const p = board[nr][nc];
+                    if (p) {
+                        if (p === `${attackerColor}B` || p === `${attackerColor}Q`) return true;
+                        break;
+                    }
+                    nr += dr;
+                    nc += dc;
+                }
+            }
+            return false;
+        }
+
+        function findKingPos(board, color) {
+            if (!Array.isArray(board)) return null;
+            for (let r = 0; r < board.length; r++) {
+                const row = board[r];
+                if (!Array.isArray(row)) continue;
+                for (let c = 0; c < row.length; c++) {
+                    if (row[c] === `${color}K`) return { r, c };
+                }
+            }
+            return null;
+        }
+
+        function isKingInCheck(board, color) {
+            if (!Array.isArray(board) || board.length === 0) return false;
+            const king = findKingPos(board, color);
+            if (!king) return false;
+            return isSquareAttacked(board, king.r, king.c, color === 'w' ? 'b' : 'w');
+        }
+
+        function applyChessMove(state, move) {
+            const next = cloneChessState(state.board, state.castling, state.enPassant);
+            const b = next.board;
+            const color = move.piece[0];
+            const type = move.piece[1];
+
+            b[move.toR][move.toC] = move.promote ? move.promote : move.piece;
+            b[move.fromR][move.fromC] = null;
+
+            if (move.isEnPassant) {
+                const capRow = color === 'w' ? move.toR + 1 : move.toR - 1;
+                b[capRow][move.toC] = null;
+            }
+
+            if (move.castle === 'K') {
+                b[move.fromR][5] = `${color}R`;
+                b[move.fromR][7] = null;
+            } else if (move.castle === 'Q') {
+                b[move.fromR][3] = `${color}R`;
+                b[move.fromR][0] = null;
+            }
+
+            if (type === 'K') {
+                next.castling[`${color}K`] = false;
+                next.castling[`${color}Q`] = false;
+            }
+            if (move.fromR === 7 && move.fromC === 0) next.castling.wQ = false;
+            if (move.fromR === 7 && move.fromC === 7) next.castling.wK = false;
+            if (move.fromR === 0 && move.fromC === 0) next.castling.bQ = false;
+            if (move.fromR === 0 && move.fromC === 7) next.castling.bK = false;
+            if (move.toR === 7 && move.toC === 0) next.castling.wQ = false;
+            if (move.toR === 7 && move.toC === 7) next.castling.wK = false;
+            if (move.toR === 0 && move.toC === 0) next.castling.bQ = false;
+            if (move.toR === 0 && move.toC === 7) next.castling.bK = false;
+
+            if (move.doublePawn) {
+                next.enPassant = { r: (move.fromR + move.toR) / 2, c: move.fromC };
+            } else {
+                next.enPassant = null;
+            }
+
+            return next;
+        }
+
+        function generateAllLegalMoves(board, color, castling, enPassant) {
+            const legal = [];
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    if (board[r][c] && board[r][c][0] === color) {
+                        const pseudo = generatePseudoMovesForPiece(board, r, c, castling, enPassant);
+                        for (const m of pseudo) {
+                            const nextState = applyChessMove({ board, castling, enPassant }, m);
+                            if (!isKingInCheck(nextState.board, color)) {
+                                legal.push(m);
+                            }
+                        }
+                    }
+                }
+            }
+            return legal;
+        }
+
+        function evaluateChessBoard(board) {
+            let score = 0;
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const p = board[r][c];
+                    if (!p) continue;
+                    const isWhite = p[0] === 'w';
+                    const type = p[1];
+                    const tableRow = isWhite ? r : 7 - r;
+
+                    let val = PIECE_VALUES[type] || 0;
+                    if (type === 'P') val += PST_PAWN[tableRow][c];
+                    else if (type === 'N') val += PST_KNIGHT[tableRow][c];
+                    else if (type === 'B') val += PST_BISHOP[tableRow][c];
+
+                    score += isWhite ? val : -val;
+                }
+            }
+            return score;
+        }
+
+        function minimaxChess(state, depth, alpha, beta, maximizingPlayer) {
+            const color = maximizingPlayer ? 'w' : 'b';
+            const legalMoves = generateAllLegalMoves(state.board, color, state.castling, state.enPassant);
+
+            if (legalMoves.length === 0) {
+                if (isKingInCheck(state.board, color)) {
+                    return maximizingPlayer ? (-99999 - depth) : (99999 + depth);
+                }
+                return 0;
+            }
+
+            if (depth === 0) {
+                return evaluateChessBoard(state.board);
+            }
+
+            legalMoves.sort((a, b) => (b.captured ? 1 : 0) - (a.captured ? 1 : 0));
+
+            if (maximizingPlayer) {
+                let maxEval = -Infinity;
+                for (const m of legalMoves) {
+                    const next = applyChessMove(state, m);
+                    const ev = minimaxChess(next, depth - 1, alpha, beta, false);
+                    maxEval = Math.max(maxEval, ev);
+                    alpha = Math.max(alpha, ev);
+                    if (beta <= alpha) break;
+                }
+                return maxEval;
+            } else {
+                let minEval = Infinity;
+                for (const m of legalMoves) {
+                    const next = applyChessMove(state, m);
+                    const ev = minimaxChess(next, depth - 1, alpha, beta, true);
+                    minEval = Math.min(minEval, ev);
+                    beta = Math.min(beta, ev);
+                    if (beta <= alpha) break;
+                }
+                return minEval;
+            }
+        }
+
+        function triggerCheesbotAiTurn() {
+            if (!isGameRunning || currentGame !== 'cheesbot') return;
+            cheesbotState.aiThinking = true;
+            cheesbotState.statusMessage = 'CHEESBOT COMPUTING NEURAL TREE...';
+            renderCheesbotBoard();
+
+            setTimeout(() => {
+                if (!isGameRunning || currentGame !== 'cheesbot') return;
+
+                const legalMoves = generateAllLegalMoves(
+                    cheesbotState.board,
+                    'b',
+                    cheesbotState.castling,
+                    cheesbotState.enPassant
+                );
+
+                if (legalMoves.length === 0) {
+                    cheesbotState.aiThinking = false;
+                    if (isKingInCheck(cheesbotState.board, 'b')) {
+                        recordScore(currentScore + 1000);
+                        recordCheesbotWin();
+                        triggerGameOver('Cheesbot Neural Core checkmated!', true);
+                    } else {
+                        triggerGameOver('Neural Stalemate — Match Drawn.', false);
+                    }
+                    return;
+                }
+
+                const depth = cheesbotState.aiDifficulty;
+                let bestMove = legalMoves[0];
+                let bestScore = Infinity;
+
+                legalMoves.sort(() => Math.random() - 0.5);
+                legalMoves.sort((a, b) => (b.captured ? 1 : 0) - (a.captured ? 1 : 0));
+
+                for (const m of legalMoves) {
+                    const next = applyChessMove(cheesbotState, m);
+                    const evalScore = minimaxChess(next, depth - 1, -Infinity, Infinity, true);
+                    if (evalScore < bestScore) {
+                        bestScore = evalScore;
+                        bestMove = m;
+                    }
+                }
+
+                const applied = applyChessMove(cheesbotState, bestMove);
+                cheesbotState.board = applied.board;
+                cheesbotState.castling = applied.castling;
+                cheesbotState.enPassant = applied.enPassant;
+                cheesbotState.lastMove = bestMove;
+                cheesbotState.turn = 'w';
+                cheesbotState.aiThinking = false;
+
+                const playerMoves = generateAllLegalMoves(
+                    cheesbotState.board,
+                    'w',
+                    cheesbotState.castling,
+                    cheesbotState.enPassant
+                );
+                const playerInCheck = isKingInCheck(cheesbotState.board, 'w');
+
+                if (playerMoves.length === 0) {
+                    renderCheesbotBoard();
+                    if (playerInCheck) {
+                        triggerGameOver('Cheesbot executed Checkmate on your Cyan King.', false);
+                    } else {
+                        triggerGameOver('Stalemate — No legal moves remaining.', false);
+                    }
+                    return;
+                }
+
+                if (playerInCheck) {
+                    playSfx('chessCheck');
+                    cheesbotState.statusMessage = 'WARNING // YOUR KING IS IN CHECK!';
+                } else {
+                    playSfx(bestMove.captured ? 'chessCapture' : 'chessMove');
+                    cheesbotState.statusMessage = 'YOUR MOVE // CYAN FLEET';
+                }
+
+                renderCheesbotBoard();
+            }, 260);
+        }
+
+        function undoCheesbotMove() {
+            if (!isGameRunning || currentGame !== 'cheesbot' || cheesbotState.aiThinking) return;
+            if (cheesbotState.history.length === 0) {
+                showToast('No previous turn to rewind', 'magenta');
+                return;
+            }
+            playSfx('click');
+            const prev = cheesbotState.history.pop();
+            cheesbotState.board = prev.board;
+            cheesbotState.castling = prev.castling;
+            cheesbotState.enPassant = prev.enPassant;
+            cheesbotState.lastMove = prev.lastMove;
+            cheesbotState.selected = null;
+            cheesbotState.legalMovesForSelected = [];
+            cheesbotState.turn = 'w';
+            cheesbotState.statusMessage = 'TIMELINE REWOUND // YOUR MOVE';
+            renderCheesbotBoard();
+        }
+
+        function handleCheesbotClick(clientX, clientY) {
+            if (!isGameRunning || currentGame !== 'cheesbot' || cheesbotState.turn !== 'w' || cheesbotState.aiThinking) return;
+
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            const px = (clientX - rect.left) * scaleX;
+            const py = (clientY - rect.top) * scaleY;
+
+            const geom = cheesbotState.boardGeometry;
+            if (px < geom.x || px > geom.x + geom.size || py < geom.y || py > geom.y + geom.size) return;
+
+            const col = Math.floor((px - geom.x) / geom.sq);
+            const row = Math.floor((py - geom.y) / geom.sq);
+            if (!inBounds(row, col)) return;
+
+            const chosenMove = cheesbotState.legalMovesForSelected.find(m => m.toR === row && m.toC === col);
+            if (chosenMove) {
+                cheesbotState.history.push({
+                    board: cheesbotState.board.map(r => r.slice()),
+                    castling: { ...cheesbotState.castling },
+                    enPassant: cheesbotState.enPassant ? { ...cheesbotState.enPassant } : null,
+                    lastMove: cheesbotState.lastMove
+                });
+
+                const applied = applyChessMove(cheesbotState, chosenMove);
+                cheesbotState.board = applied.board;
+                cheesbotState.castling = applied.castling;
+                cheesbotState.enPassant = applied.enPassant;
+                cheesbotState.lastMove = chosenMove;
+                cheesbotState.selected = null;
+                cheesbotState.legalMovesForSelected = [];
+
+                if (chosenMove.captured) {
+                    const capVal = PIECE_VALUES[chosenMove.captured[1]] || 100;
+                    recordScore(currentScore + capVal);
+                    playSfx('chessCapture');
+                } else {
+                    playSfx('chessMove');
+                }
+
+                cheesbotState.turn = 'b';
+                renderCheesbotBoard();
+                triggerCheesbotAiTurn();
+                return;
+            }
+
+            const clickedPiece = cheesbotState.board[row][col];
+            if (clickedPiece && clickedPiece[0] === 'w') {
+                playSfx('click');
+                cheesbotState.selected = { r: row, c: col };
+                const allLegal = generateAllLegalMoves(
+                    cheesbotState.board,
+                    'w',
+                    cheesbotState.castling,
+                    cheesbotState.enPassant
+                );
+                cheesbotState.legalMovesForSelected = allLegal.filter(m => m.fromR === row && m.fromC === col);
+                renderCheesbotBoard();
+            } else {
+                cheesbotState.selected = null;
+                cheesbotState.legalMovesForSelected = [];
+                renderCheesbotBoard();
+            }
+        }
+
+        function renderCheesbotBoard() {
+            if (!Array.isArray(cheesbotState.board) || cheesbotState.board.length !== 8) {
+                cheesbotState.board = createInitialChessBoard();
+            }
+            drawIdleGrid();
+
+            const topHudSpace = 34;
+            const bottomHudSpace = 22;
+            const availH = canvas.height - topHudSpace - bottomHudSpace;
+            const availW = canvas.width - 32;
+            const boardSize = Math.max(200, Math.floor(Math.min(availW, availH)));
+            const sq = boardSize / 8;
+            const startX = Math.floor((canvas.width - boardSize) / 2);
+            const startY = Math.floor(topHudSpace + (availH - boardSize) / 2);
+
+            cheesbotState.boardGeometry = { x: startX, y: startY, size: boardSize, sq };
+
+            ctx.font = 'bold 12px "Orbitron", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = cheesbotState.statusMessage.includes('WARNING')
+                ? '#ff0055'
+                : (cheesbotState.aiThinking ? '#fcee0a' : '#00f3ff');
+            ctx.fillText(cheesbotState.statusMessage, canvas.width / 2, startY - 12);
+
+            ctx.strokeStyle = '#00f3ff';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(startX - 2, startY - 2, boardSize + 4, boardSize + 4);
+
+            const whiteKingInCheck = isKingInCheck(cheesbotState.board, 'w');
+            const blackKingInCheck = isKingInCheck(cheesbotState.board, 'b');
+
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const x = startX + c * sq;
+                    const y = startY + r * sq;
+                    const isLight = (r + c) % 2 === 0;
+
+                    ctx.fillStyle = isLight ? '#151230' : '#080716';
+                    ctx.fillRect(x, y, sq, sq);
+
+                    if (cheesbotState.lastMove &&
+                        ((cheesbotState.lastMove.fromR === r && cheesbotState.lastMove.fromC === c) ||
+                         (cheesbotState.lastMove.toR === r && cheesbotState.lastMove.toC === c))) {
+                        ctx.fillStyle = 'rgba(252, 238, 10, 0.22)';
+                        ctx.fillRect(x, y, sq, sq);
+                    }
+
+                    if (cheesbotState.selected && cheesbotState.selected.r === r && cheesbotState.selected.c === c) {
+                        ctx.fillStyle = 'rgba(0, 243, 255, 0.28)';
+                        ctx.fillRect(x, y, sq, sq);
+                        ctx.strokeStyle = '#00f3ff';
+                        ctx.lineWidth = 2;
+                        ctx.strokeRect(x + 1, y + 1, sq - 2, sq - 2);
+                    }
+
+                    const p = cheesbotState.board[r][c];
+                    if ((p === 'wK' && whiteKingInCheck) || (p === 'bK' && blackKingInCheck)) {
+                        ctx.fillStyle = 'rgba(255, 0, 85, 0.42)';
+                        ctx.fillRect(x, y, sq, sq);
+                    }
+                }
+            }
+
+            for (const m of cheesbotState.legalMovesForSelected) {
+                const cx = startX + m.toC * sq + sq / 2;
+                const cy = startY + m.toR * sq + sq / 2;
+                if (m.captured || m.isEnPassant) {
+                    ctx.strokeStyle = '#ff0055';
+                    ctx.lineWidth = 2.5;
+                    ctx.strokeRect(startX + m.toC * sq + 3, startY + m.toR * sq + 3, sq - 6, sq - 6);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, sq * 0.16, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(0, 243, 255, 0.8)';
+                    ctx.fill();
+                }
+            }
+
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = `${Math.floor(sq * 0.72)}px serif`;
+
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const p = cheesbotState.board[r][c];
+                    if (!p) continue;
+                    const cx = startX + c * sq + sq / 2;
+                    const cy = startY + r * sq + sq / 2 + 2;
+                    const isPlayer = p[0] === 'w';
+
+                    ctx.shadowColor = isPlayer ? '#00f3ff' : '#ff0055';
+                    ctx.shadowBlur = 10;
+                    ctx.fillStyle = isPlayer ? '#7df9ff' : '#ff4d8d';
+                    ctx.fillText(PIECE_UNICODE[p], cx, cy);
+                }
+            }
+            ctx.shadowBlur = 0;
+
+            ctx.font = '10px "Share Tech Mono", monospace';
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.75)';
+            const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+            for (let i = 0; i < 8; i++) {
+                ctx.fillText(files[i], startX + i * sq + sq / 2, startY + boardSize + 12);
+                ctx.fillText(String(8 - i), startX - 10, startY + i * sq + sq / 2);
+            }
+        }
+
+        /* --- GAME 5: OFFICIAL SLOWROADS.IO EMBED --- */
+        function initSlowRoadsGame() {
+            const srContainer = document.getElementById('slowroads-embed-container');
+            const iframe = document.getElementById('slowroads-iframe');
+            if (srContainer && iframe) {
+                srContainer.classList.remove('hidden');
+                srContainer.classList.add('flex');
+                iframe.src = 'https://slowroads.io/';
+                showToast('Connected to slowroads.io', 'yellow');
+            }
+        }
+
+        /* -------------------------------------------------------------------
+           5. UNIFIED KEYBOARD, MOUSE & TOUCH INPUT HANDLERS
+        ------------------------------------------------------------------- */
+        function handleVirtualInput(action) {
+            if (!isGameRunning) return;
+
+            if (currentGame === 'snake') {
+                if (action === 'UP' && snakeState.dir.y !== 1) snakeState.nextDir = { x: 0, y: -1 };
+                else if (action === 'DOWN' && snakeState.dir.y !== -1) snakeState.nextDir = { x: 0, y: 1 };
+                else if (action === 'LEFT' && snakeState.dir.x !== 1) snakeState.nextDir = { x: -1, y: 0 };
+                else if (action === 'RIGHT' && snakeState.dir.x !== -1) snakeState.nextDir = { x: 1, y: 0 };
+            } else if (currentGame === 'breaker') {
+                const step = 36;
+                if (action === 'LEFT') breakerState.paddleX = Math.max(8, breakerState.paddleX - step);
+                else if (action === 'RIGHT') breakerState.paddleX = Math.min(canvas.width - breakerState.paddleW - 8, breakerState.paddleX + step);
+            } else if (currentGame === 'hacker') {
+                if (action === 'ACTION') attemptHackerLock();
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (!isGameRunning || currentGame === 'slowroads') return;
+
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+                e.preventDefault();
+            }
+
+            if (currentGame === 'snake') {
+                if (e.key && e.key.length === 1 && /[a-zA-Z]/.test(e.key)) {
+                    snakeState.cheatBuffer = (snakeState.cheatBuffer + e.key.toLowerCase()).slice(-4);
+                    if (snakeState.cheatBuffer === 'kawa') {
+                        snakeState.cheatBuffer = '';
+                        activateSnakeKawaCheat();
+                    }
+                }
+
+                if ((e.code === 'ArrowUp' || e.code === 'KeyW') && snakeState.dir.y !== 1) snakeState.nextDir = { x: 0, y: -1 };
+                else if ((e.code === 'ArrowDown' || e.code === 'KeyS') && snakeState.dir.y !== -1) snakeState.nextDir = { x: 0, y: 1 };
+                else if ((e.code === 'ArrowLeft' || e.code === 'KeyA') && snakeState.dir.x !== 1) snakeState.nextDir = { x: -1, y: 0 };
+                else if ((e.code === 'ArrowRight' || e.code === 'KeyD') && snakeState.dir.x !== -1) snakeState.nextDir = { x: 1, y: 0 };
+            } else if (currentGame === 'breaker') {
+                if (e.code === 'ArrowLeft' || e.code === 'KeyA') breakerState.moveLeft = true;
+                else if (e.code === 'ArrowRight' || e.code === 'KeyD') breakerState.moveRight = true;
+            } else if (currentGame === 'hacker') {
+                if (e.code === 'Space' || e.code === 'Enter') attemptHackerLock();
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.code === 'ArrowLeft' || e.code === 'KeyA') breakerState.moveLeft = false;
+            if (e.code === 'ArrowRight' || e.code === 'KeyD') breakerState.moveRight = false;
+        });
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        if (canvas) {
+            canvas.addEventListener('pointerdown', (e) => {
+                if (!isGameRunning) return;
+                if (currentGame === 'cheesbot') {
+                    handleCheesbotClick(e.clientX, e.clientY);
+                    return;
+                }
+                if (currentGame === 'hacker') {
+                    attemptHackerLock();
+                    return;
+                }
+                touchStartX = e.clientX;
+                touchStartY = e.clientY;
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                if (!isGameRunning || currentGame !== 'breaker') return;
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const relX = (e.clientX - rect.left) * scaleX;
+                breakerState.paddleX = Math.max(8, Math.min(canvas.width - breakerState.paddleW - 8, relX - breakerState.paddleW / 2));
+            });
+
+            canvas.addEventListener('pointerup', (e) => {
+                if (!isGameRunning || currentGame !== 'snake') return;
+                const dx = e.clientX - touchStartX;
+                const dy = e.clientY - touchStartY;
+                if (Math.abs(dx) < 18 && Math.abs(dy) < 18) return;
+
+                if (Math.abs(dx) > Math.abs(dy)) {
+                    handleVirtualInput(dx > 0 ? 'RIGHT' : 'LEFT');
+                } else {
+                    handleVirtualInput(dy > 0 ? 'DOWN' : 'UP');
+                }
+            });
+        }
+
+        /* -------------------------------------------------------------------
+           6. INITIALIZE APPLICATION ON LOAD
+        ------------------------------------------------------------------- */
+        function bootUnblockedGamesYay() {
+            renderGameVault('All');
+            updateScoreDisplays();
+            resizeCanvas();
+            drawIdleGrid();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootUnblockedGamesYay);
+        } else {
+            bootUnblockedGamesYay();
+        }
+    </script>
+</body>
+</html>
